@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+
+# Personal search settings (template: config.example.toml)
+config.toml
+
+# Personal Claude Code instructions (describe the local setup)
+CLAUDE.md
+
+# Personal and generated data (keep folders, ignore contents)
+profile/*
+!profile/.gitkeep
+data/*
+!data/.gitkeep
+applications/*
+!applications/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

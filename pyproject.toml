@@ -1,0 +1,35 @@
+[project]
+name = "jobhunt"
+version = "0.1.0"
+description = "Daily job search with Telegram notifications and Claude-generated cover letters and CVs."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "python-jobspy==1.5.0",
+]
+
+[project.scripts]
+jobhunt = "jobhunt.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Live tests hit real sites; run them on purpose with `uv run pytest -m live`.
+addopts = "-m 'not live'"
+markers = ["live: makes real network requests to job sites (deselected by default)"]

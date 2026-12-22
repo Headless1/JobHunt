@@ -1,0 +1,15 @@
+# Copy to config.toml and edit. config.toml is git-ignored (it holds your location).
+
+[search]
+# Sent to LinkedIn: what to search for, where, and how recent.
+title = "python developer"
+location = "Berlin, Germany"
+radius_miles = 25        # LinkedIn measures distance in miles (25 mi ≈ 40 km)
+hours_old = 24           # only jobs posted in the last N hours
+results_wanted = 25      # max jobs per run, 1–50 (each job is one extra request to LinkedIn)
+
+[filter]
+# Applied by jobhunt after download: LinkedIn's guest search can't filter these.
+job_types = ["full-time", "part-time"]   # also: contract, temporary, internship; [] = any
+keywords = ["python", "django", "sql"]   # whole words, case-insensitive, in title + description
+keywords_match = "any"                   # "any": at least one keyword, "all": every keyword
